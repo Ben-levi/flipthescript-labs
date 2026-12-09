@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { UserMenu } from '@/components/auth/user-menu';
 
 const navLinks = [
   { label: 'קורסים', href: '/courses' },
@@ -53,6 +54,10 @@ export function SiteHeader() {
               the homepage, so this needs the leading '/' to work from
               other pages like /courses, not just a same-page hash. */}
           <Button render={<Link href="/#get-involved" />}>מצטרפים</Button>
+
+          {/* GitHub sign-in (renders nothing until /auth/me answers, or if
+              sign-in isn't configured on this deployment). */}
+          <UserMenu />
         </div>
 
         <nav className="hidden items-center gap-6 md:flex">
